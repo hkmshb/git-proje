@@ -1,0 +1,4 @@
+pre-commit:
+  jobs:
+    - name: code standard & quality checks
+      run: golangci-lint run -c ./.golangci.yml
