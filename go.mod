@@ -1,3 +1,3 @@
-module github.com/hazeltek/git-proje
+module github.com/hkmshb/git-proje
 
 go 1.25.6
