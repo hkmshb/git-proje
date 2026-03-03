@@ -6,11 +6,10 @@ testdata_dir = "testdata"
 tmp_dir = ".tmp"
 
 [build]
-  args_bin = []
-  bin = "gp"
+  args_bin = ["--log-level", "info"]
   cmd = "just build"
   delay = 1000
-  entrypoint = []
+  entrypoint = ["gp"]
   exclude_dir = ["assets", "tmp", "vendor", "testdata"]
   exclude_file = []
   exclude_regex = ["_test.go"]
