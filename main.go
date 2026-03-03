@@ -5,6 +5,7 @@ import (
 
 	"github.com/hkmshb/git-proje/config"
 	"github.com/hkmshb/git-proje/logging"
+	"github.com/hkmshb/git-proje/server"
 )
 
 func main() {
@@ -24,6 +25,6 @@ func run() error {
 		return err
 	}
 
-	logger.Info("config", "value", cfg)
-	return nil
+	svr := server.New(cfg, logger)
+	return svr.Start(":9987")
 }

@@ -1,0 +1,14 @@
+package templates
+
+import "github.com/hkmshb/git-proje/templates/layout"
+
+templ Index() {
+	@layout.Base() {
+		<div style="text-align: center;">
+			<h1>Git-Proje</h1>
+			<p>
+				Welcome! Let's view issues in your Git repositories.
+			</p>
+		</div>
+	}
+}

@@ -2,7 +2,10 @@
 ### https://raw.github.com/github/gitignore/53fee13f20a05efc93ef4edcad0c62863520e268/Go.gitignore
 
 [_.]tmp/
+
+*_templ.go
 gp
+
 
 # If you prefer the allow list template instead of the deny list, see community template:
 # https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
