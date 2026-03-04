@@ -1,0 +1,29 @@
+package components
+
+templ Dropdown(title string) {
+	<div class="dropdown is-hoverable">
+		<div class="dropdown-trigger">
+			<button
+				class="button is-light has-text-weight-bold"
+				style="text-decoration: none; font-size: 11px;"
+				aria-haspopup="true"
+				aria-controls="dropdown-menu4"
+			>
+				<span class="text">{ title }</span>
+				<span class="icon">
+					<i class="mdi mdi-triangle-small-down" aria-hidden="true"></i>
+				</span>
+			</button>
+		</div>
+		<div class="dropdown-menu" id="dropdown-menu4" role="menu">
+			<div class="dropdown-content">
+				<div class="dropdown-item">
+					<p>
+						You can insert <strong>any type of content</strong> within the
+						dropdown menu.
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+}

@@ -2,6 +2,7 @@ package templates
 
 import (
 	"github.com/hkmshb/git-proje/repo"
+	"github.com/hkmshb/git-proje/templates/components"
 	"github.com/hkmshb/git-proje/templates/layout"
 )
 
@@ -11,34 +12,64 @@ type IndexProps struct {
 
 templ Index(props *IndexProps) {
 	@layout.Base() {
-		<div style="text-align: center;">
-			<h1>Git-Proje</h1>
-			<hr/>
-			<div style="padding: 8px 16px">
-				@listRepositories(props.Repositories)
+		<!-- tabs -->
+		<div class="tabs">
+			<ul class="pl-4">
+				<li class="is-active">
+					<a href="#">
+						<strong>Index</strong>
+					</a>
+				</li>
+			</ul>
+		</div>
+		<!-- list -->
+		<div class="container columns">
+			<div class="column is-3"></div>
+			<div class="column is-9">
+				@components.RepoFilterBar()
+				<!-- -->
+				<ul class="list">
+					<li class="list-row">title</li>
+					for _, r := range props.Repositories {
+						<li class="list-row">
+							<div>
+								<a class="text-lg" href={ "/" + r.Name }>{ r.Name }</a>
+								<span class="text-xs">{ r.Description() }</span>
+							</div>
+						</li>
+					}
+				</ul>
 			</div>
 		</div>
 	}
-}
+	<style type="text/css">
+    .text-lg {
+      display: block;
+      font-size: 1.5rem;
+      line-height: 1.3rem;
+      font-weight: 600;
+    }
+    .text-xs {
+      font-size: 0.85rem;
+      line-height: 13px;
+      color: #444;
+    }
 
-templ listRepositories(repos []*repo.Repository) {
-	if len(repos) == 0 {
-		<p>Welcome! Let's view issues in your Git Repositories</p>
-		<strong>0 repositories found!</strong>
-	} else {
-		<table style="width: 100%">
-			<tr>
-				<th style="text-align: left;">Name</th>
-				<th style="text-align: left;">Description</th>
-				<th style="text-align: left;">Idle</th>
-			</tr>
-			for _, r := range repos {
-				<tr>
-					<td><a href={ "/" + r.Name }>{ r.Name }</a></td>
-					<td>{ r.Description() }</td>
-					<td>- </td>
-				</tr>
-			}
-		</table>
-	}
+    ul.list {
+      border-radius: 5px;
+      border: solid 1px var(--border-color);
+
+      & li.list-row {
+        gap: 0.5rem;
+        display: flex;
+        flex-direction: row;
+        border-bottom: solid 1px var(--border-color);
+        padding: 8px 16px;
+      }
+
+      & li.list-row:last-child {
+        border-bottom-width: 0;
+      }
+    }
+  </style>
 }

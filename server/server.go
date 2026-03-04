@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"github.com/gorilla/mux"
+	"github.com/hkmshb/git-proje/assets"
 	"github.com/hkmshb/git-proje/config"
 )
 
@@ -22,6 +23,8 @@ func New(config *config.Config, logger *slog.Logger) *Server {
 	}
 
 	s.router.Use(RequestLogMiddleware(logger))
+	s.router.PathPrefix("/assets/").
+		Handler(http.StripPrefix("/assets/", http.FileServerFS(assets.FS)))
 
 	{
 		r := s.router.PathPrefix("/").Subrouter()

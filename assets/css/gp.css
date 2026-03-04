@@ -1,0 +1,36 @@
+:root {
+  --base-font-size: 13px;
+  --border-color: #ddd;
+}
+
+*, html, body {
+  font-size: var(--base-font-size);
+}
+
+html, body {
+  height: 100vh;
+}
+
+footer {
+  background-color: transparent;
+  border-top: 2px solid var(--border-color);
+  font-size: calc(var(--base-font-size) * 0.75);
+}
+
+.tabs ul {
+  border-bottom-width: 2px;
+}
+
+.tabs li a {
+  border-bottom-width: 0;
+}
+
+.tabs li.is-active a {
+  border-bottom-width: 4px;
+}
+
+.table[name="repos"] {
+  & td:nth-child(1) { min-width: 250px; }
+  & td:nth-child(2) { width: 100%; }
+  & td:nth-child(3) { min-width: 120px; }
+}

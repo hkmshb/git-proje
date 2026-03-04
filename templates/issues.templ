@@ -1,0 +1,80 @@
+package templates
+
+import (
+	"github.com/hkmshb/git-proje/templates/components"
+	"github.com/hkmshb/git-proje/templates/layout"
+)
+
+templ Issues() {
+	@layout.Base() {
+		<!-- tabs -->
+		<div class="tabs">
+			<ul class="pl-4">
+				<li class="is-active"><a>Issues</a></li>
+				<li><a>Board</a></li>
+			</ul>
+		</div>
+		<!-- contents -->
+		<div class="tab-content container">
+			@components.FilterBar()
+			<!-- . -->
+			<ul class="list">
+				<li class="list-item">
+					<div class="check">
+						<input type="checkbox"/>
+					</div>
+					<div class="content is-flex m-0 p-0" style="gap: 1rem;">
+						<div class="has-text-weight-bold">
+							Open <span class="tag">5</span>
+						</div>
+						<div class="has-text-weight-bold">
+							Closed <span class="tag">0</span>
+						</div>
+					</div>
+					<div class="content is-flex is-justify-content-end m-0 p-0 mr-4" style="gap: 0.5rem;">
+						@components.Dropdown("Author")
+						@components.Dropdown("Labels")
+						@components.Dropdown("Milestones")
+						@components.Dropdown("Assignees")
+					</div>
+				</li>
+				for _ = range 5 {
+					<li class="list-item">
+						<div class="check">
+							<input type="checkbox"/>
+						</div>
+						<div class="check slim">
+							<div class="icon">
+								<i class="mdi mdi-18px mdi-record-circle-outline"></i>
+							</div>
+						</div>
+						<div class="content">
+							<div class="title">
+								Provision dependent/required third-party services and resources
+							</div>
+							<div class="desc">
+								#5 In hkmshb/pebble;· hkmshb opened on Mar 1, 2025
+							</div>
+						</div>
+					</li>
+				}
+			</ul>
+		</div>
+	}
+	<style type="text/css">
+    ul.list { border: solid 1px var(--border-color); border-radius: 5px; }
+    li.list-item,
+    li.list-header {
+      display: flex;
+      flex-direction: row;
+      padding-top: 8px;
+      padding-bottom: 8px;
+      border-bottom: solid 1px var(--border-color);
+    }
+    li.list-item .check { min-width: 25px; padding-left: 15px; padding-right: 7px; }
+    li.list-item .check.slim { min-width: 25px; padding-left: 1px; padding-right: 7px; }
+    li.list-item .content { flex-grow: 1; }
+    li.list-item .title { font-size: 16px; font-weight: bold; margin-bottom: 3px; }
+    li.list-item .desc { font-size: 12px; color: #444; }
+  </style>
+}
