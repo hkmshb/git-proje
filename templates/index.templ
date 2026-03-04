@@ -1,14 +1,44 @@
 package templates
 
-import "github.com/hkmshb/git-proje/templates/layout"
+import (
+	"github.com/hkmshb/git-proje/repo"
+	"github.com/hkmshb/git-proje/templates/layout"
+)
 
-templ Index() {
+type IndexProps struct {
+	Repositories []*repo.Repository
+}
+
+templ Index(props *IndexProps) {
 	@layout.Base() {
 		<div style="text-align: center;">
 			<h1>Git-Proje</h1>
-			<p>
-				Welcome! Let's view issues in your Git repositories.
-			</p>
+			<hr/>
+			<div style="padding: 8px 16px">
+				@listRepositories(props.Repositories)
+			</div>
 		</div>
+	}
+}
+
+templ listRepositories(repos []*repo.Repository) {
+	if len(repos) == 0 {
+		<p>Welcome! Let's view issues in your Git Repositories</p>
+		<strong>0 repositories found!</strong>
+	} else {
+		<table style="width: 100%">
+			<tr>
+				<th style="text-align: left;">Name</th>
+				<th style="text-align: left;">Description</th>
+				<th style="text-align: left;">Idle</th>
+			</tr>
+			for _, r := range repos {
+				<tr>
+					<td><a href={ "/" + r.Name }>{ r.Name }</a></td>
+					<td>{ r.Description() }</td>
+					<td>- </td>
+				</tr>
+			}
+		</table>
 	}
 }
