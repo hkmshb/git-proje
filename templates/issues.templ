@@ -17,15 +17,13 @@ templ Issues(props *IssuesProps) {
 	//
 	@layout.Base() {
 		<div style="text-align: center;">
-			<h1><a href="/">&lt;</a> Git-Proje</h1>
-			<h2>
-				<span>Repository: { props.Repository.Name }</span>
-				<span style="font-size: 11px">
-					|&nbsp;&nbsp;
-					<a href={ fmt.Sprintf("/%s/board", props.Repository.Name) }>board</a>
-				</span>
-			</h2>
-			<hr/>
+			@layout.Header(
+				props.Repository.Name,
+				[]layout.Link{
+					{Label: "board", URL: fmt.Sprintf("/%s/board", props.Repository.Name)},
+				},
+			)
+			//
 			<div style="padding: 8px 16px">
 				<table style="width: 100%">
 					<tr>

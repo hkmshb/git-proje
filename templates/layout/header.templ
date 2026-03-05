@@ -1,0 +1,32 @@
+package layout
+
+type Link struct {
+	Label string
+	URL   string
+}
+
+templ Header(repo string, links []Link) {
+	<header>
+		<h1>
+			if repo != "" {
+				<a href="/">&lt;</a>
+			}
+			Git-Proje
+		</h1>
+		if repo != "" {
+			<h2>
+				<span>Repository: { repo }</span>
+				if len(links) > 0 {
+					<span style="font-size: 11px">
+						|&nbsp;&nbsp;
+						for _, lnk := range links {
+							<a href={ lnk.URL }>{ lnk.Label }</a>
+							<span>&nbsp; * &nbsp;</span>
+						}
+					</span>
+				}
+			</h2>
+		}
+		<hr/>
+	</header>
+}
