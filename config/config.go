@@ -50,6 +50,10 @@ func (cfg *Config) validate() error {
 		return fmt.Errorf("BaseDir must be a directory, not a file: %s", cfg.BaseDir)
 	}
 
+	if cfg.LogLevel == "" {
+		cfg.LogLevel = logging.LevelWarn
+	}
+
 	return nil
 }
 
@@ -77,7 +81,7 @@ func loadFromEnv(cfg *Config) (err error) {
 
 func loadFromFlag(cfg *Config) (err error) {
 	baseDir := flag.String("base-dir", "", "Base directory containing git repositories")
-	logLevel := flag.String("log-level", "warn", "Log level (debug, info, warn, error)")
+	logLevel := flag.String("log-level", "", "Log level (debug, info, warn, error)")
 	verbose := flag.Bool("v", false, "Verbose output (sets log level to debug)")
 
 	flag.Parse()

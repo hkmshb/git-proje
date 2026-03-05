@@ -6,7 +6,7 @@ testdata_dir = "testdata"
 tmp_dir = ".tmp"
 
 [build]
-  args_bin = ["--log-level", "info"]
+  args_bin = []
   cmd = "just build"
   delay = 1000
   entrypoint = ["gp"]

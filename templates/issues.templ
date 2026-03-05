@@ -1,0 +1,49 @@
+package templates
+
+import (
+	"fmt"
+
+	"github.com/hkmshb/git-proje/gitbug"
+	"github.com/hkmshb/git-proje/repo"
+	"github.com/hkmshb/git-proje/templates/layout"
+)
+
+type IssuesProps struct {
+	Repository *repo.Repository
+	Issues     []gitbug.Issue
+}
+
+templ Issues(props *IssuesProps) {
+	//
+	@layout.Base() {
+		<div style="text-align: center;">
+			<h1><a href="/">&lt;</a> Git-Proje</h1>
+			<h2>
+				<span>Repository: { props.Repository.Name }</span>
+				<span style="font-size: 11px">
+					|&nbsp;&nbsp;
+					<a href={ fmt.Sprintf("/%s/board", props.Repository.Name) }>board</a>
+				</span>
+			</h2>
+			<hr/>
+			<div style="padding: 8px 16px">
+				<table style="width: 100%">
+					<tr>
+						<th style="text-align: left;">Id</th>
+						<th style="text-align: left;">Title</th>
+						<th style="text-align: left;">Status</th>
+						<th style="text-align: left;">Created At</th>
+					</tr>
+					for _, i := range props.Issues {
+						<tr>
+							<td>{ i.ShortID() }</td>
+							<td>{ i.Title }</td>
+							<td>{ i.Status }</td>
+							<td>{ i.CreatedAt.String() }</td>
+						</tr>
+					}
+				</table>
+			</div>
+		</div>
+	}
+}

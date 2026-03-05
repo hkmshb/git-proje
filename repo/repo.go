@@ -1,6 +1,7 @@
 package repo
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 )
@@ -11,6 +12,24 @@ type Repository struct {
 	Path string
 
 	desc *string
+}
+
+func Load(path string) (*Repository, error) {
+	gitPath := filepath.Join(path, ".git")
+
+	info, err := os.Stat(gitPath)
+	if os.IsNotExist(err) {
+		return nil, err
+	}
+
+	if !info.IsDir() {
+		return nil, fmt.Errorf("Invalid git repository")
+	}
+
+	return &Repository{
+		Name: filepath.Base(path),
+		Path: path,
+	}, nil
 }
 
 func (r Repository) Description() string {
