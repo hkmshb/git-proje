@@ -1,0 +1,15 @@
+:root {
+  --font-size: 12px;
+}
+
+html, body {
+  height: 100vh;
+}
+
+*, html, body {
+  font-size: var(--font-size);
+}
+
+.table.no-border td {
+  border-bottom-width: 0;
+}

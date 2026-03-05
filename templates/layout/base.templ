@@ -1,11 +1,15 @@
 package layout
 
 templ Base() {
-	<html>
+	<!DOCTYPE html>
+	<html data-theme="light">
 		<head>
 			<meta charset="utf-8"/>
-			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-			<title>Git-Proje</title>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<title>Git Proje</title>
+			<link rel="stylesheet" href="/assets/vendor/css/bulma.min.css"/>
+			<link rel="stylesheet" href="/assets/vendor/css/mdi.min.css"/>
+			<link rel="stylesheet" href="/assets/css/gp.css"/>
 		</head>
 		<body>
 			{ children... }

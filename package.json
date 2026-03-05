@@ -1,0 +1,16 @@
+{
+  "name": "gp",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@mdi/font": "^7.4.47",
+    "bulma": "^1.0.4"
+  }
+}
