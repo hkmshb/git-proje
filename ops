@@ -1,1 +1,1 @@
-{"author":{"id":"89ccfb841f81d2e7193be98bc47e1c99e78505bc8374d62b596f06ebf6ebe152"},"ops":[{"type":1,"timestamp":1772805013,"nonce":"gz8kdJ1VK4FvbBkRiCEwndgZqVE=","title":"Infra: Dockerize application","message":"","files":null}]}
+{"author":{"id":"89ccfb841f81d2e7193be98bc47e1c99e78505bc8374d62b596f06ebf6ebe152"},"ops":[{"type":5,"timestamp":1772805028,"nonce":"S+VUOFcOBa17A4ptFxZM/JbKs40=","added":["status:backlog","area:infra"],"removed":null}]}
