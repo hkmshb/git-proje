@@ -1,1 +1,1 @@
-{"author":{"id":"89ccfb841f81d2e7193be98bc47e1c99e78505bc8374d62b596f06ebf6ebe152"},"ops":[{"type":1,"timestamp":1772837669,"nonce":"NS42UvX3C8KXoIDmN0Xf9WyP8xA=","title":"Feat: Render closed issues in Done column on Kanban board","message":"","files":null}]}
+{"author":{"id":"89ccfb841f81d2e7193be98bc47e1c99e78505bc8374d62b596f06ebf6ebe152"},"ops":[{"type":5,"timestamp":1772837678,"nonce":"R6iSQ4OJFXeW80kU1uqF2c1hTak=","added":["area:feat","status:backlog"],"removed":null}]}
