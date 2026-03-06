@@ -1,1 +1,1 @@
-{"author":{"id":"89ccfb841f81d2e7193be98bc47e1c99e78505bc8374d62b596f06ebf6ebe152"},"ops":[{"type":1,"timestamp":1772835619,"nonce":"0bwLy1jKP/VAXfidd929/Ms+0pY=","title":"UI: Implement issue view/edit drawer","message":"","files":null}]}
+{"author":{"id":"89ccfb841f81d2e7193be98bc47e1c99e78505bc8374d62b596f06ebf6ebe152"},"ops":[{"type":5,"timestamp":1772835626,"nonce":"yD42Y1QHTAlbpTQzJn8sprMzVSg=","added":["area:ui","status:backlog"],"removed":null}]}
