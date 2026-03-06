@@ -14,7 +14,15 @@ templ Base() {
 		<body>
 			{ children... }
 			<!-- scripts -->
-			<script type="module" src="/assets/vendor/js/htmx.min.js" defer></script>
+			<script type="importmap">
+		    {
+			    "imports": {
+				    "alpine": "/assets/vendor/js/alpinejs.esm.min.js",
+				    "htmx": "/assets/vendor/js/htmx.min.js"
+			    }
+		    }
+	    </script>
+			<script type="module" src="/assets/js/gp.js" defer></script>
 		</body>
 	</html>
 }

@@ -17,15 +17,30 @@ templ Board(props *BoardProps) {
 	@layout.Base() {
 		@layout.Header(switcher(ctx, props.Repository))
 		//
-		<div class="columns is-5 my-2 mx-6">
+		<div
+			class="columns is-5 my-2 mx-6"
+			x-data="kanban()"
+			x-init="init()"
+		>
 			for _, column := range props.Columns {
 				<div class="column mx-3 is-2">
 					<div class="is-uppercase has-text-weight-bold pb-3">
 						{ column }
 					</div>
-					<div class="cards">
+					<div
+						class="cards"
+						data-column={ column }
+						@dragover.prevent
+						@drop="drop($el)"
+					>
 						for _, card := range props.Cards[column] {
-							<div class="card p-4">
+							<div
+								class="card p-4"
+								data-id={ card.ShortID() }
+								data-column={ column }
+								draggable="true"
+								@dragstart="drag($el)"
+							>
 								{ card.Title }
 							</div>
 						}

@@ -22,7 +22,6 @@ func (s *Server) handleIndex(w http.ResponseWriter, r *http.Request) {
 	}
 
 	showAll, _ := strconv.ParseBool(r.URL.Query().Get("show-all"))
-	fmt.Println("show-all: ", showAll)
 	if !showAll {
 		parts := make([]*repo.Repository, 0, 4)
 		for _, rp := range repos {

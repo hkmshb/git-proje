@@ -24,6 +24,7 @@ fn vendor-js {
   mkdir -p $vendor-dir/js
 
   cp -r $node-dir/htmx.org/dist/htmx.min.js $vendor-dir/js/
+  cp -r $node-dir/alpinejs/dist/module.esm.min.js $vendor-dir/js/alpinejs.esm.min.js
 }
 
 
