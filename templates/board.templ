@@ -20,7 +20,8 @@ templ Board(props *BoardProps) {
 		<div
 			class="columns is-5 my-5 mx-6"
 			x-data="kanban()"
-			x-init="init()"
+			x-init="init($el)"
+			data-fields={ `{"repo": "` + props.Repository.Name + `"}` }
 		>
 			for _, column := range props.Columns {
 				<div class="column mx-3 is-2">
@@ -33,20 +34,27 @@ templ Board(props *BoardProps) {
 						@dragover.prevent
 						@drop="drop($el)"
 					>
-						for _, card := range props.Cards["status:" + column] {
+						for _, issue := range props.Cards["status:" + column] {
 							<div
 								class="card p-4"
-								data-id={ card.ShortID() }
+								data-id={ issue.ShortID() }
 								data-column={ column }
 								draggable="true"
 								@dragstart="drag($el)"
 							>
-								{ card.Title }
+								{ issue.Title }
 							</div>
 						}
 					</div>
 				</div>
 			}
+			//
+			<input
+				type="hidden"
+				name="repo"
+				value={ props.Repository.Name }
+				x-model="fields.repo"
+			/>
 		</div>
 	}
 }

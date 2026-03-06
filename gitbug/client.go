@@ -37,6 +37,15 @@ func (c *Client) Close() error {
 	return nil
 }
 
+func (c *Client) GetBugCache(issueID string) (*cache.BugCache, error) {
+	bc, err := c.cache.Bugs().ResolvePrefix(issueID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to resolve bug: %w", err)
+	}
+
+	return bc, nil
+}
+
 func (c *Client) Issues(ctx context.Context) ([]Issue, error) {
 	bugs := c.cache.Bugs().AllIds()
 	var issues []Issue

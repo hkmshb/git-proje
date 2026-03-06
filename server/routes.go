@@ -21,4 +21,9 @@ func (s *Server) registerRoutes(r *mux.Router, config *config.Config) {
 		rs.HandleFunc("", s.handleIssues).Methods("GET")
 		rs.HandleFunc("/board", s.handleBoard).Methods("GET")
 	}
+
+	{
+		sr := r.PathPrefix("/api/repo/{repo}").Subrouter()
+		sr.HandleFunc("/issue/{id}/move", s.handleMoveCard).Methods("POST")
+	}
 }
