@@ -4,8 +4,10 @@ import (
 	"fmt"
 	"net/http"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
+	"strings"
 
 	"github.com/a-h/templ"
 	"github.com/gorilla/mux"
@@ -55,13 +57,32 @@ func (s *Server) handleBoard(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// sort issues by status:* label
+	cards := map[string][]gitbug.Issue{
+		"status:backlog": make([]gitbug.Issue, 0, 8),
+		"status:todo":    make([]gitbug.Issue, 0, 2),
+		"status:doing":   make([]gitbug.Issue, 0, 2),
+		"status:done":    make([]gitbug.Issue, 0, 8),
+	}
+
+	for _, issue := range props.Issues {
+		idx := slices.IndexFunc(issue.Labels, func(label string) bool {
+			return strings.HasPrefix(label, "status:")
+		})
+
+		slot := "status:backlog"
+		if idx != -1 {
+			slot = issue.Labels[idx]
+		}
+
+		cards[slot] = append(cards[slot], issue)
+	}
+
 	cmp := templates.Board(&templates.BoardProps{
 		Repository: props.Repository,
 		Issues:     props.Issues,
-		Columns:    []string{"backlog", "todo", "in-progress", "done"},
-		Cards: map[string][]gitbug.Issue{
-			"backlog": props.Issues,
-		},
+		Columns:    []string{"backlog", "todo", "doing", "done"},
+		Cards:      cards,
 	})
 
 	templ.Handler(cmp).ServeHTTP(w, r)

@@ -54,10 +54,17 @@ func (c *Client) Issues(ctx context.Context) ([]Issue, error) {
 			status = "closed"
 		}
 
+		labels := []string{}
+		for _, label := range snapshot.Labels {
+			norm := string(label)
+			labels = append(labels, norm)
+		}
+
 		issues = append(issues, Issue{
 			ID:        snapshot.Id().String(),
 			Title:     snapshot.Title,
 			Status:    status,
+			Labels:    labels,
 			CreatedAt: snapshot.CreateTime,
 		})
 	}

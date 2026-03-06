@@ -18,7 +18,7 @@ templ Board(props *BoardProps) {
 		@layout.Header(switcher(ctx, props.Repository))
 		//
 		<div
-			class="columns is-5 my-2 mx-6"
+			class="columns is-5 my-5 mx-6"
 			x-data="kanban()"
 			x-init="init()"
 		>
@@ -33,7 +33,7 @@ templ Board(props *BoardProps) {
 						@dragover.prevent
 						@drop="drop($el)"
 					>
-						for _, card := range props.Cards[column] {
+						for _, card := range props.Cards["status:" + column] {
 							<div
 								class="card p-4"
 								data-id={ card.ShortID() }

@@ -8,6 +8,7 @@ type Issue struct {
 	ID        string
 	Title     string
 	Status    string
+	Labels    []string
 	CreatedAt time.Time
 }
 
