@@ -1,4 +1,5 @@
 import Alpine from 'alpine';
+import 'htmx';
 
 function kanban() {
   return {

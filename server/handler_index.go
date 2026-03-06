@@ -71,8 +71,12 @@ func (s *Server) handleBoard(w http.ResponseWriter, r *http.Request) {
 		})
 
 		slot := "status:backlog"
-		if idx != -1 {
-			slot = issue.Labels[idx]
+		if issue.Status == "closed" {
+			slot = "status:done"
+		} else {
+			if idx != -1 {
+				slot = issue.Labels[idx]
+			}
 		}
 
 		cards[slot] = append(cards[slot], issue)
