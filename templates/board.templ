@@ -15,7 +15,7 @@ type BoardProps struct {
 
 templ Board(props *BoardProps) {
 	@layout.Base() {
-		@layout.Header(switcher(ctx, props.Repository))
+		@layout.Header(layout.HeaderProps{Repository: props.Repository})
 		//
 		<div
 			class="columns is-5 my-5 mx-6"

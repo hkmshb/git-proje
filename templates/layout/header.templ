@@ -1,10 +1,12 @@
 package layout
 
-import "github.com/hkmshb/git-proje/templates/components"
+import (
+	"github.com/hkmshb/git-proje/config"
+	"github.com/hkmshb/git-proje/repo"
+)
 
 type HeaderProps struct {
-	Start []components.Menu
-	End   []components.Menu
+	Repository *repo.Repository
 }
 
 templ Header(props ...HeaderProps) {
@@ -18,31 +20,50 @@ templ Header(props ...HeaderProps) {
 	<nav class="navbar has-shadow is-transparent">
 		<div class="navbar-brand">
 			<a class="navbar-item" href="/">
-				Git-Proje
+				<img alt="logo" src="/assets/img/logo.svg"/>
 			</a>
 		</div>
+		//
 		<div class="navbar-menu">
 			<div class="navbar-start">
-				if p.Start != nil {
-					<div class="navbar-item">
-						for _, m := range p.Start {
-							@m.Render()
-						}
-					</div>
+				if p.Repository != nil {
+					@repositoryMenus(p.Repository)
 				}
 			</div>
 			<!-- -->
-			<div class="navbar-end">
-				if p.End != nil {
-					<div class="navbar-item">
-						<div class="buttons has-addons">
-							for _, m := range p.End {
-								@m.Render()
-							}
-						</div>
-					</div>
-				}
-			</div>
+			<div class="navbar-end"></div>
 		</div>
 	</nav>
+}
+
+type Menu struct {
+	Label string
+	URL   string
+}
+
+templ repositoryMenus(r *repo.Repository) {
+	{{
+		css := "has-text-link has-text-weight-bold"
+		reqPath := ctx.Value(config.ReqContextKey).(string)
+		menus := []Menu{
+			{Label: "Issue", URL: "/" + r.Name},
+			{Label: "Board", URL: "/" + r.Name + "/board"},
+		}
+	}}
+	//
+	<div class="navbar-item" style="gap: 0.13rem;">
+		<span class="icon">
+			<i class="mdi mdi-18px mdi-git"></i>
+		</span>
+		<span>{ r.Name }</span>
+	</div>
+	//
+	for _, menu := range menus {
+		<a
+			href={ menu.URL }
+			class={ "navbar-item", templ.KV(css, reqPath == menu.URL) }
+		>
+			{ menu.Label }
+		</a>
+	}
 }

@@ -2,5 +2,5 @@ package assets
 
 import "embed"
 
-//go:embed css/* js/* vendor/*
+//go:embed css/* img/* js/* vendor/*
 var FS embed.FS
