@@ -7,14 +7,15 @@ import (
 
 type IndexProps struct {
 	Repositories []*repo.Repository
+	ShowAll      bool
 }
 
 templ Index(props *IndexProps) {
 	@layout.Base() {
 		@layout.Header()
 		//
-		<div class="my-2 mx-6">
-			@filterBar()
+		<div id="listing" class="my-2 mx-6">
+			@filterBar(props.ShowAll)
 			@listRepositories(props.Repositories)
 		</div>
 	}
@@ -48,12 +49,22 @@ templ listRepositories(repos []*repo.Repository) {
 	}
 }
 
-templ filterBar() {
+templ filterBar(showAll bool) {
 	<div class="is-flex">
 		<div class="is-flex-grow-1"></div>
 		//
 		<label class="checkbox">
-			<input type="checkbox" class="is-small"/>
+			<input
+				name="show-all"
+				value="true"
+				type="checkbox"
+				class="is-small"
+				checked?={ showAll }
+				hx-get="/"
+				hx-trigger="change"
+				hx-push-url="true"
+				hx-target="body"
+			/>
 			Show All
 		</label>
 	</div>

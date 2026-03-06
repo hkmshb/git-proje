@@ -16,7 +16,18 @@ fn vendor-css {
   cp -r $node-dir/@mdi/font/fonts/* $vendor-dir/fonts
 }
 
+fn vendor-js {
+  echo (styled "vendoring js ..." yellow)
+
+  # clear & re-cache
+  rm -rf $vendor-dir/js
+  mkdir -p $vendor-dir/js
+
+  cp -r $node-dir/htmx.org/dist/htmx.min.js $vendor-dir/js/
+}
+
 
 vendor-css
+vendor-js
 
 echo (styled "done!" green)

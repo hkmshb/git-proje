@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"path/filepath"
 	"sort"
+	"strconv"
 
 	"github.com/a-h/templ"
 	"github.com/gorilla/mux"
@@ -20,7 +21,20 @@ func (s *Server) handleIndex(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	cmp := templates.Index(&templates.IndexProps{Repositories: repos})
+	showAll, _ := strconv.ParseBool(r.URL.Query().Get("show-all"))
+	fmt.Println("show-all: ", showAll)
+	if !showAll {
+		parts := make([]*repo.Repository, 0, 4)
+		for _, rp := range repos {
+			if rp.IsGitBug() {
+				parts = append(parts, rp)
+			}
+		}
+
+		repos = parts
+	}
+
+	cmp := templates.Index(&templates.IndexProps{Repositories: repos, ShowAll: showAll})
 	templ.Handler(cmp).ServeHTTP(w, r)
 }
 
