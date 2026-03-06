@@ -21,11 +21,11 @@ func New(config *config.Config, logger *slog.Logger) *Server {
 		router: mux.NewRouter(),
 	}
 
-	s.router.Use(RequestLogMiddleware(logger))
+	s.router.Use(RequestMiddleware(logger))
 
 	{
 		r := s.router.PathPrefix("/").Subrouter()
-		s.registerRoutes(r)
+		s.registerRoutes(r, s.config)
 	}
 
 	return s

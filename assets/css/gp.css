@@ -1,5 +1,5 @@
 :root {
-  --font-size: 12px;
+  --font-size: 13px;
 }
 
 html, body {
@@ -12,4 +12,17 @@ html, body {
 
 .table.no-border td {
   border-bottom-width: 0;
+}
+
+.column {
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  height: calc(100vh - 100px);
+  overflow-y: hidden;
+}
+
+.cards {
+  height: 100vh;
+  overflow-y: scroll;
+  scrollbar-width: none;
 }

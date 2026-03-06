@@ -1,32 +1,48 @@
 package layout
 
-type Link struct {
-	Label string
-	URL   string
+import "github.com/hkmshb/git-proje/templates/components"
+
+type HeaderProps struct {
+	Start []components.Menu
+	End   []components.Menu
 }
 
-templ Header(repo string, links []Link) {
-	<header>
-		<h1>
-			if repo != "" {
-				<a href="/">&lt;</a>
-			}
-			Git-Proje
-		</h1>
-		if repo != "" {
-			<h2>
-				<span>Repository: { repo }</span>
-				if len(links) > 0 {
-					<span style="font-size: 11px">
-						|&nbsp;&nbsp;
-						for _, lnk := range links {
-							<a href={ lnk.URL }>{ lnk.Label }</a>
-							<span>&nbsp; * &nbsp;</span>
-						}
-					</span>
-				}
-			</h2>
+templ Header(props ...HeaderProps) {
+	{{
+		var p HeaderProps
+		if len(props) > 0 {
+			p = props[0]
 		}
-		<hr/>
-	</header>
+	}}
+	//
+	<nav class="navbar has-shadow is-transparent">
+		<div class="navbar-brand">
+			<a class="navbar-item" href="/">
+				Git-Proje
+			</a>
+		</div>
+		<div class="navbar-menu">
+			<div class="navbar-start">
+				if p.Start != nil {
+					<div class="navbar-item">
+						for _, m := range p.Start {
+							@m.Render()
+						}
+					</div>
+				}
+			</div>
+			<!-- -->
+			<div class="navbar-end">
+				if p.End != nil {
+					<div class="navbar-item">
+						<div class="buttons has-addons">
+							for _, m := range p.End {
+								@m.Render()
+							}
+						</div>
+					</div>
+				}
+			</div>
+		</div>
+	</nav>
 }

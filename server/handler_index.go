@@ -1,6 +1,7 @@
 package server
 
 import (
+	"fmt"
 	"net/http"
 	"path/filepath"
 	"sort"
@@ -24,69 +25,61 @@ func (s *Server) handleIndex(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleIssues(w http.ResponseWriter, r *http.Request) {
-	vars := mux.Vars(r)
-	repo, err := repo.Load(filepath.Join(s.config.BaseDir, vars["repo"]))
+	props, err := s.getIssues(r)
 	if err != nil {
-		s.Error(w, err, "failed to load repository")
+		s.Error(w, err, "failed to get issues")
 		return
 	}
 
-	client, err := gitbug.NewClient(repo.Path, s.logger)
+	cmp := templates.Issues(props)
+	templ.Handler(cmp).ServeHTTP(w, r)
+}
+
+func (s *Server) handleBoard(w http.ResponseWriter, r *http.Request) {
+	props, err := s.getIssues(r)
 	if err != nil {
-		s.Error(w, err, "failed to build repo cache")
+		s.Error(w, err, "failed to get issues")
 		return
 	}
-	defer client.Close()
 
-	issues, err := client.Issues(r.Context())
-	if err != nil {
-		s.Error(w, err, "failed to list repo issues")
-		return
-	}
-
-	sort.Slice(issues, func(i, j int) bool {
-		return issues[i].CreatedAt.After(issues[j].CreatedAt)
-	})
-
-	cmp := templates.Issues(&templates.IssuesProps{
-		Repository: repo,
-		Issues:     issues,
+	cmp := templates.Board(&templates.BoardProps{
+		Repository: props.Repository,
+		Issues:     props.Issues,
+		Columns:    []string{"backlog", "todo", "in-progress", "done"},
+		Cards: map[string][]gitbug.Issue{
+			"backlog": props.Issues,
+		},
 	})
 
 	templ.Handler(cmp).ServeHTTP(w, r)
 }
 
-func (s *Server) handleBoard(w http.ResponseWriter, r *http.Request) {
+func (s *Server) getIssues(r *http.Request) (*templates.IssuesProps, error) {
 	vars := mux.Vars(r)
-	repo, err := repo.Load(filepath.Join(s.config.BaseDir, vars["repo"]))
+	rp, err := repo.Load(filepath.Join(s.config.BaseDir, vars["repo"]))
 	if err != nil {
-		s.Error(w, err, "failed to load repository")
-		return
+		return nil, fmt.Errorf("failed to load repository: %w", err)
 	}
 
-	client, err := gitbug.NewClient(repo.Path, s.logger)
+	client, err := gitbug.NewClient(rp.Path, s.logger)
 	if err != nil {
-		s.Error(w, err, "failed to build repo cache")
-		return
+		return nil, fmt.Errorf("failed to build repo cache: %w", err)
 	}
 	defer client.Close()
 
 	issues, err := client.Issues(r.Context())
 	if err != nil {
-		s.Error(w, err, "failed to list repo issues")
-		return
+		return nil, fmt.Errorf("failed to list repo issues: %w", err)
 	}
 
 	sort.Slice(issues, func(i, j int) bool {
 		return issues[i].CreatedAt.After(issues[j].CreatedAt)
 	})
 
-	cmp := templates.Board(&templates.IssuesProps{
-		Repository: repo,
+	return &templates.IssuesProps{
+		Repository: rp,
 		Issues:     issues,
-	})
-
-	templ.Handler(cmp).ServeHTTP(w, r)
+	}, nil
 }
 
 func (s *Server) Error(w http.ResponseWriter, err error, msg string) {

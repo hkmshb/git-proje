@@ -1,10 +1,13 @@
 package templates
 
 import (
+	"context"
 	"fmt"
 
+	"github.com/hkmshb/git-proje/config"
 	"github.com/hkmshb/git-proje/gitbug"
 	"github.com/hkmshb/git-proje/repo"
+	"github.com/hkmshb/git-proje/templates/components"
 	"github.com/hkmshb/git-proje/templates/layout"
 )
 
@@ -16,32 +19,58 @@ type IssuesProps struct {
 templ Issues(props *IssuesProps) {
 	//
 	@layout.Base() {
-		<div style="text-align: center;">
-			@layout.Header(
-				props.Repository.Name,
-				[]layout.Link{
-					{Label: "board", URL: fmt.Sprintf("/%s/board", props.Repository.Name)},
-				},
-			)
-			//
-			<div style="padding: 8px 16px">
-				<table style="width: 100%">
+		@layout.Header(switcher(ctx, props.Repository))
+		//
+		<div class="my-2 mx-6">
+			@listIssues(props)
+		</div>
+	}
+}
+
+func switcher(ctx context.Context, r *repo.Repository) layout.HeaderProps {
+	reqURL := ctx.Value(config.ReqContextKey).(string)
+
+	isActive := func(m components.Menu) bool {
+		return reqURL == m.URL
+	}
+
+	return layout.HeaderProps{
+		End: []components.Menu{
+			{
+				URL:      fmt.Sprintf("/%s", r.Name),
+				Icon:     "view-list",
+				IsActive: isActive,
+			},
+			{
+				URL:      fmt.Sprintf("/%s/board", r.Name),
+				Icon:     "view-dashboard-variant",
+				IsActive: isActive,
+			},
+		},
+	}
+}
+
+templ listIssues(props *IssuesProps) {
+	if len(props.Issues) == 0 {
+		<strong>0 issues found</strong> in { props.Repository.Name }!
+	} else {
+		<div>
+			<table class="table is-fullwidth is-hoverable is-narrow is-striped  no-border">
+				<tr>
+					<th>Id</th>
+					<th>Title</th>
+					<th>Status</th>
+					<th>Created At</th>
+				</tr>
+				for _, i := range props.Issues {
 					<tr>
-						<th style="text-align: left;">Id</th>
-						<th style="text-align: left;">Title</th>
-						<th style="text-align: left;">Status</th>
-						<th style="text-align: left;">Created At</th>
+						<td>{ i.ShortID() }</td>
+						<td>{ i.Title }</td>
+						<td>{ i.Status }</td>
+						<td>{ i.CreatedAt.String() }</td>
 					</tr>
-					for _, i := range props.Issues {
-						<tr>
-							<td>{ i.ShortID() }</td>
-							<td>{ i.Title }</td>
-							<td>{ i.Status }</td>
-							<td>{ i.CreatedAt.String() }</td>
-						</tr>
-					}
-				</table>
-			</div>
+				}
+			</table>
 		</div>
 	}
 }

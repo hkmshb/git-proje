@@ -1,0 +1,39 @@
+package components
+
+type Menu struct {
+	URL   string
+	Icon  string
+	Label string
+
+	Items    []Menu
+	IsActive func(m Menu) bool
+}
+
+templ (m Menu) Link() {
+	<a
+		href={ m.URL }
+		class={
+			"button",
+			templ.KV("is-info is-selected", m.IsActive(m)),
+			templ.KV("is-light", !m.IsActive(m)),
+		}
+	>
+		if m.Icon != "" {
+			<span class="icon">
+				<i class={ "mdi mdi-18px mdi-" + m.Icon }></i>
+			</span>
+		}
+	</a>
+}
+
+templ (m Menu) Dropdown() {
+	return <a></a>
+}
+
+templ (m Menu) Render() {
+	if m.Items == nil {
+		@m.Link()
+	} else {
+		@m.Dropdown()
+	}
+}

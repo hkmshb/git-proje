@@ -4,6 +4,11 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
+)
+
+const (
+	EmptyDescPrefix = "Unnamed repository; "
 )
 
 // Repository represents a local Git repository
@@ -11,7 +16,8 @@ type Repository struct {
 	Name string
 	Path string
 
-	desc *string
+	desc   *string
+	gitBug *bool
 }
 
 func Load(path string) (*Repository, error) {
@@ -45,7 +51,7 @@ func (r Repository) Description() string {
 	}
 
 	buf, err := os.ReadFile(descFilePath)
-	if err != nil {
+	if err != nil || strings.HasPrefix(string(buf), EmptyDescPrefix) {
 		r.desc = Ptr("")
 		return *r.desc
 	}
@@ -56,6 +62,22 @@ func (r Repository) Description() string {
 
 func (r Repository) IsBare() bool {
 	return false
+}
+
+func (r Repository) IsGitBug() bool {
+	if r.gitBug != nil {
+		return *r.gitBug
+	}
+
+	namespace := filepath.Join(r.Path, ".git", "git-bug")
+	info, err := os.Stat(namespace)
+	if os.IsNotExist(err) || !info.IsDir() {
+		r.gitBug = Ptr(false)
+		return *r.gitBug
+	}
+
+	r.gitBug = Ptr(true)
+	return *r.gitBug
 }
 
 func Ptr[T any](v T) *T {

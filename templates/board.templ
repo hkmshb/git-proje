@@ -1,80 +1,37 @@
 package templates
 
 import (
-	"fmt"
 	"github.com/hkmshb/git-proje/gitbug"
+	"github.com/hkmshb/git-proje/repo"
 	"github.com/hkmshb/git-proje/templates/layout"
 )
 
-templ Board(props *IssuesProps) {
-	{{
-		cards := map[string][]gitbug.Issue{
-			"backlog": props.Issues,
-		}
-	}}
-	//
+type BoardProps struct {
+	Repository *repo.Repository
+	Issues     []gitbug.Issue
+	Columns    []string
+	Cards      map[string][]gitbug.Issue
+}
+
+templ Board(props *BoardProps) {
 	@layout.Base() {
-		<div style="text-align: center;">
-			@layout.Header(
-				props.Repository.Name,
-				[]layout.Link{
-					{Label: "issues", URL: fmt.Sprintf("/%s", props.Repository.Name)},
-				},
-			)
-			//
-			<div class="board-contents columns" style="width: 100%">
-				for _, col := range []string{"backlog", "todo", "in-progress", "done"} {
-					<div class="column">
-						<div class="hd">{ col }</div>
-						<div class="cards">
-							for _, card := range cards[col] {
-								<div class="card">
-									{ card.Title }
-								</div>
-							}
-						</div>
+		@layout.Header(switcher(ctx, props.Repository))
+		//
+		<div class="columns is-5 my-2 mx-6">
+			for _, column := range props.Columns {
+				<div class="column mx-3 is-2">
+					<div class="is-uppercase has-text-weight-bold pb-3">
+						{ column }
 					</div>
-				}
-			</div>
+					<div class="cards">
+						for _, card := range props.Cards[column] {
+							<div class="card p-4">
+								{ card.Title }
+							</div>
+						}
+					</div>
+				</div>
+			}
 		</div>
 	}
-	<style type="text/css">
-    .columns {
-      display: flex;
-      flex-direction: row;
-      gap: 1rem;
-    }
-
-    .Column {
-      flex-grow: 0.25;
-      display: flex;
-      flex-direction: column;
-      border: solid 1px #ddd;
-      border-radius: 5px;
-      height: calc(100vh - 200px);
-      width: 25%;
-    }
-
-    .hd {
-      padding: 3px;
-      text-transform: uppercase;
-    }
-
-    .cards {
-      background: #efefef;
-      overflow-y: scroll;
-      overflow-x: hidden;
-      padding-top: 16px;
-      height: 100vw;
-    }
-
-    .card {
-      padding: 16px;
-      margin: 0 16px 8px 16px;
-      border: solid 1px #bbb;
-      background: #fafafa;
-      text-align: left;
-      height: 40px;
-    }
-  </style>
 }

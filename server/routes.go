@@ -1,9 +1,24 @@
 package server
 
-import "github.com/gorilla/mux"
+import (
+	"net/http"
 
-func (s *Server) registerRoutes(r *mux.Router) {
+	"github.com/gorilla/mux"
+	"github.com/hkmshb/git-proje/assets"
+	"github.com/hkmshb/git-proje/config"
+)
+
+func (s *Server) registerRoutes(r *mux.Router, config *config.Config) {
+	r.PathPrefix("/assets/").
+		Handler(http.StripPrefix("/assets/", http.FileServerFS(assets.FS)))
+
 	r.HandleFunc("/", s.handleIndex).Methods("GET")
-	r.HandleFunc("/{repo}", s.handleIssues).Methods("GET")
-	r.HandleFunc("/{repo}/board", s.handleBoard).Methods("GET")
+
+	{
+		rs := r.PathPrefix("/{repo}").Subrouter()
+		rs.Use(RepositoryMiddleware(config))
+
+		rs.HandleFunc("", s.handleIssues).Methods("GET")
+		rs.HandleFunc("/board", s.handleBoard).Methods("GET")
+	}
 }

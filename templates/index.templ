@@ -11,12 +11,11 @@ type IndexProps struct {
 
 templ Index(props *IndexProps) {
 	@layout.Base() {
-		<div style="text-align: center;">
-			@layout.Header("", []layout.Link{})
-			//
-			<div style="padding: 8px 16px">
-				@listRepositories(props.Repositories)
-			</div>
+		@layout.Header()
+		//
+		<div class="my-2 mx-6">
+			@filterBar()
+			@listRepositories(props.Repositories)
 		</div>
 	}
 }
@@ -26,19 +25,44 @@ templ listRepositories(repos []*repo.Repository) {
 		<p>Welcome! Let's view issues in your Git Repositories</p>
 		<strong>0 repositories found!</strong>
 	} else {
-		<table style="width: 100%">
-			<tr>
-				<th style="text-align: left;">Name</th>
-				<th style="text-align: left;">Description</th>
-				<th style="text-align: left;">Idle</th>
-			</tr>
-			for _, r := range repos {
+		<table class="table is-striped is-narrow is-hoverable is-fullwidth no-border">
+			<thead>
 				<tr>
-					<td><a href={ "/" + r.Name }>{ r.Name }</a></td>
-					<td>{ r.Description() }</td>
-					<td>- </td>
+					<th>Name</th>
+					<th>Description</th>
+					<th>Idle</th>
 				</tr>
-			}
+			</thead>
+			<tbody>
+				for _, r := range repos {
+					<tr>
+						<td>
+							@repositoryName(r)
+						</td>
+						<td>{ r.Description() }</td>
+						<td>- </td>
+					</tr>
+				}
+			</tbody>
 		</table>
+	}
+}
+
+templ filterBar() {
+	<div class="is-flex">
+		<div class="is-flex-grow-1"></div>
+		//
+		<label class="checkbox">
+			<input type="checkbox" class="is-small"/>
+			Show All
+		</label>
+	</div>
+}
+
+templ repositoryName(r *repo.Repository) {
+	if !r.IsGitBug() {
+		<span>{ r.Name }</span>
+	} else {
+		<a href={ "/" + r.Name }>{ r.Name }</a>
 	}
 }
