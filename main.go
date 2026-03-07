@@ -2,10 +2,15 @@ package main
 
 import (
 	"log"
+	"os"
 
 	"github.com/hkmshb/git-proje/config"
 	"github.com/hkmshb/git-proje/logging"
 	"github.com/hkmshb/git-proje/server"
+)
+
+const (
+	DefaultPort = "4000"
 )
 
 func main() {
@@ -25,6 +30,11 @@ func run() error {
 		return err
 	}
 
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = DefaultPort
+	}
+
 	svr := server.New(cfg, logger)
-	return svr.Start(":9987")
+	return svr.Start(":" + port)
 }

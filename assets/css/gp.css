@@ -14,7 +14,10 @@ html, body {
 footer {
   background-color: transparent;
   border-top: solid 1px var(--border-color);
-  font-size: calc(var(--base-font-size) * 0.75rem);
+
+  & p {
+    font-size: 0.85rem;
+  }
 }
 
 .table.no-border td {
@@ -24,7 +27,7 @@ footer {
 .column {
   border-radius: 8px;
   background-color: #f9f9f9;
-  height: calc(100vh - 100px);
+  height: calc(100vh - 100px - 20px);
   overflow-y: hidden;
 }
 

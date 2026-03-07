@@ -17,3 +17,12 @@ watch:
   just watch-templ &
   just watch-dev
 
+docker-build:
+  docker buildx build -t hkmshb/gp:0.1.0 .
+
+docker-run:
+  docker run --rm \
+    -p 4000:4000 \
+    -v ${HOME}/projects/hazel:/projects \
+    hkmshb/gp:0.1.0
+
