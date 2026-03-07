@@ -1,5 +1,6 @@
 :root {
-  --font-size: 13px;
+  --border-color: #ccc;
+  --base-font-size: 13px;
 }
 
 html, body {
@@ -7,7 +8,13 @@ html, body {
 }
 
 *, html, body {
-  font-size: var(--font-size);
+  font-size: var(--base-font-size);
+}
+
+footer {
+  background-color: transparent;
+  border-top: solid 1px var(--border-color);
+  font-size: calc(var(--base-font-size) * 0.75rem);
 }
 
 .table.no-border td {
@@ -31,5 +38,8 @@ html, body {
   border-radius: 8px;
   margin-bottom: 8px;
   border: solid 1px #eee;
-  box-shadow: 0 0.25em 0.5em -0.125em hsla(var(--bulma-shadow-h),var(--bulma-shadow-s),var(--bulma-shadow-l),0.1),0 0px 0 1px hsla(var(--bulma-shadow-h),var(--bulma-shadow-s),var(--bulma-shadow-l),0.02);
+  box-shadow:
+    0 0.25em 0.5em -0.125em hsla(var(--bulma-shadow-h),var(--bulma-shadow-s),var(--bulma-shadow-l),0.1),
+    0 0px 0 1px hsla(var(--bulma-shadow-h),var(--bulma-shadow-s),var(--bulma-shadow-l),0.02);
 }
+

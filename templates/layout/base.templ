@@ -11,8 +11,11 @@ templ Base() {
 			<link rel="stylesheet" href="/assets/vendor/css/mdi.min.css"/>
 			<link rel="stylesheet" href="/assets/css/gp.css"/>
 		</head>
-		<body>
-			{ children... }
+		<body class="is-flex is-flex-direction-column">
+			<section class="is-flex-grow-1">
+				{ children... }
+			</section>
+			@Footer()
 			<!-- scripts -->
 			<script type="importmap">
 		    {
